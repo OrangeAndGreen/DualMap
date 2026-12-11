@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #222; font: 13px/1.3 system-ui, sans-serif; }
+
+/* Three equal panes, so the overlay lines up with both maps pixel for pixel. */
+.panes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; height: 100vh; height: 100dvh; }
+.pane { position: relative; overflow: hidden; }
+.map { position: absolute; inset: 0; }
+.overlay .map { pointer-events: none; z-index: 0; } /* own stacking layer: Leaflet's panes sit at z-index 400 */
+.overlay .top { opacity: 0.5; z-index: 1; }
+.overlay .leaflet-control-container { display: none; }
+
+.tag {
+  position: absolute; top: 6px; left: 6px; z-index: 1000;
+  padding: 4px 8px; border-radius: 4px;
+  background: rgba(0, 0, 0, 0.6); color: #fff; pointer-events: none;
+}
+.tag span { font-variant-numeric: tabular-nums; opacity: 0.85; }
+.pane:not(.overlay) .tag { left: 52px; } /* clear of the zoom buttons */
+
+/* On a phone, stack the panes: A, overlay, B. */
+@media (max-width: 700px) {
+  .panes { grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); }
+}

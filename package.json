@@ -1,0 +1,11 @@
+{
+  "name": "dual-map",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Two places side by side at one shared zoom, with the overlay of the two between them.",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test"
+  }
+}

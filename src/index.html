@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dual Map</title>
+  <meta name="description" content="Two places side by side at one shared zoom, with the overlay of the two between them.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="panes">
+    <section class="pane">
+      <div id="map-a" class="map"></div>
+      <div class="tag"><strong>Place A</strong> <span id="info-a"></span></div>
+    </section>
+    <section class="pane overlay" aria-label="Place A and place B overlaid">
+      <div id="over-a" class="map"></div>
+      <div id="over-b" class="map top"></div>
+      <div class="tag"><strong>Overlay</strong> <span id="info-z"></span></div>
+    </section>
+    <section class="pane">
+      <div id="map-b" class="map"></div>
+      <div class="tag"><strong>Place B</strong> <span id="info-b"></span></div>
+    </section>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
